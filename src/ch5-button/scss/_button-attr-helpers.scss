@@ -16,28 +16,6 @@
 // boolean-like checkboxshow/selected, ...) is matched with one consistent rule
 // instead of each file hand-rolling its own `:not(...)` / `:is(...)` chain.
 
-// Returns a `:not([$attr="value"])` chain (one per entry in $valid-values) that
-// matches when $attr is either absent or set to a value outside the valid list -
-// i.e. the "falls back to default" state for an enumerated attribute.
-// Usage: ch5-button#{ch5-attr-default("size", $ch5-button--sizes)} { ... }
-@function ch5-attr-default($attr, $valid-values) {
-	$selector: "";
-
-	@each $value in $valid-values {
-		$selector: $selector + ':not([#{$attr}="#{$value}"])';
-	}
-
-	@return $selector;
-}
-
-// Returns the boolean-attribute selector for attributes considered "true": a bare/empty
-// attribute or "true" (case-insensitive). Any other value - including "false", "1" or an
-// unrecognized/junk value - is not true.
-// Usage: ch5-button#{ch5-attr-true("checkboxshow")} button { ... }
-@function ch5-attr-true($attr) {
-	@return ':is([#{$attr}=""], [#{$attr}="true" i])';
-}
-
 @function ch5-attr-and-signal-true($signal, $attr) {
 	@return ':is([#{$signal}="true" i], :not([#{$signal}])#{ch5-attr-true($attr)})';
 }

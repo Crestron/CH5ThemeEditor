@@ -1,0 +1,50 @@
+///////////////////////////////////////////////////////////////////////////////////////////////////
+/// Copyright (C) 2026 to the present, Crestron Electronics, Inc.
+/// All rights reserved.
+/// No part of this software may be reproduced in any form, machine
+/// or natural, without the express written consent of Crestron Electronics.
+/// Use of this source code is subject to the terms of the Crestron Software License Agreement
+/// under which you licensed this source code.
+///
+/// @author Crestron
+/// @group ch5-toggle
+////////////////////////////////////////////////////////////////////////////////////////////////////
+
+ch5-toggle:not([checked]) {
+  .ch5-toggle--icon-on,
+  .ch5-toggle--label-on {
+    display: none;
+  }
+}
+
+ch5-toggle[checked] {
+  .ch5-toggle--icon-off,
+  .ch5-toggle--label-off {
+    display: none;
+  }
+
+  .ch5-toggle--knob {
+    right: 0%;
+  }
+
+  // Circle: handleshape="circle", a missing attribute, or any unrecognized value
+  &:not([handleshape="rectangle"]) {
+    .ch5-toggle--handle {
+      background-color: var(--ch5-toggle--circle-handle-on-background-color);
+    }
+
+    .ch5-toggle--knob {
+      left: 100%;
+      right: auto;
+      transform: translateX(-100%);
+      background-color: var(--ch5-toggle--circle-knob-background-color);
+      border-color: var(--ch5-toggle--circle-handle-on-border-color);
+    }
+  }
+
+  &[handleshape="rectangle"] {
+    .ch5-toggle--knob {
+      background-color: var(--ch5-toggle--rectangle-handle-on-background-color);
+    }
+  }
+}

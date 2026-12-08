@@ -84,28 +84,6 @@ class Without {
 	}
 }
 
-class Replace {
-	apply(compiler) {
-		compiler.hooks.thisCompilation.tap('Replace', (compilation) => {
-			compilation.hooks.processAssets.tap(
-				{
-					name: 'Replace',
-					stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE,
-				},
-				() => {
-					if ((inputArgs["mode"] && inputArgs["mode"] !== "" && inputArgs["mode"] === "production")) {
-						const themes = ['light-theme.css', 'dark-theme.css', 'high-contrast-theme.css', 'zoom-dark-theme.css', 'zoom-light-theme.css'];
-						themes.forEach((theme) => {
-							const themeFile = compilation.getAsset(theme);
-							compilation.updateAsset(theme, new sources.RawSource(buildHelper(themeFile.source.source())));
-						})
-					}
-				}
-			);
-		});
-	}
-}
-
 // material-symbols ships its CSS with same-directory font URLs (e.g. url("./material-symbols-outlined.woff2")).
 // In the packaged output the bundled CSS lands in css/external.css while the fonts are copied to the sibling
 // font/ folder, so those references must be rewritten to ../font/ to resolve correctly.
@@ -219,7 +197,6 @@ module.exports = {
 		new MiniCssExtractPlugin({
 			filename: ({ chunk }) => (chunk.name === 'ch5-theme' || chunk.name === 'external') ? "css/[name].css" : "[name].css"
 		}),
-		new Replace(),
 		new FixMaterialSymbolsFontPaths(),
 		new Without([/.js?$/]), // just give a list with regex patterns that should be excluded like /\.css\.js(\.map)?$
 		new CopyPlugin({

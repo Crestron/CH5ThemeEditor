@@ -1,0 +1,91 @@
+///////////////////////////////////////////////////////////////////////////////////////////////////
+/// Copyright (C) 2026 to the present, Crestron Electronics, Inc.
+/// All rights reserved.
+/// No part of this software may be reproduced in any form, machine
+/// or natural, without the express written consent of Crestron Electronics.
+/// Use of this source code is subject to the terms of the Crestron Software License Agreement
+/// under which you licensed this source code.
+///
+/// @author Crestron
+/// @group ch5-toggle
+////////////////////////////////////////////////////////////////////////////////////////////////////
+
+// Circle: applies to handleshape="circle", a missing attribute, or any unrecognized value
+ch5-toggle:not([handleshape="rectangle"]) {
+  .ch5-toggle--handle {
+    border-radius: 9999px;
+    background-color: var(--ch5-toggle--circle-background-color);
+    margin: var(--ch5-toggle--handle-circle-margin);
+    transition: background-color 0.3s linear;
+  }
+  
+  .ch5-toggle--knob {
+    left: 0;
+    right: auto;
+    top: 0;
+    width: auto;
+    height: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 100%;
+    background-color: var(--ch5-toggle--circle-knob-background-color);
+    border-width: var(--ch5-toggle--circle-handle-border-width);
+    border-style: var(--ch5-toggle--circle-handle-border-style);
+    border-color: var(--ch5-toggle--circle-handle-off-border-color);
+  }
+
+  // Preserve the circle content animation, but hide visibility immediately.
+  .ch5-toggle--icon-on,
+  .ch5-toggle--icon-off,
+  .ch5-toggle--label-on,
+  .ch5-toggle--label-off {
+    transition: all 0.2s ease-out, visibility 0s;
+  }
+
+  // Keep the on/off content clear of the round knob, which sits in the leading half.
+  &:not([checked]) .ch5-toggle--handle {
+    padding-left: 1.75em;
+  }
+
+  &[checked] .ch5-toggle--handle {
+    padding-right: 1.75em;
+  }
+}
+
+ch5-toggle[handleshape="rectangle"] {
+  .ch5-toggle--handle {
+    background: var(--ch5-toggle--rectangle-background-color);
+    border-radius: 1px;
+    box-shadow: inset rgba(0, 0, 0, 0.1) 0 1px 0;
+    margin: var(--ch5-toggle--handle-rectangle-margin);
+  }
+  
+  .ch5-toggle--knob {
+    border-radius: 1px;
+    background-color: var(--ch5-toggle--rectangle-handle-off-background-color);
+  }
+
+  // Preserve the rectangle content animation, but hide visibility immediately.
+  .ch5-toggle--icon-on,
+  .ch5-toggle--icon-off,
+  .ch5-toggle--label-on,
+  .ch5-toggle--label-off {
+    transition: all 0.1s, visibility 0s;
+  }
+
+  // Centre the on/off content over the half the knob does not occupy. A flex
+  // spacer is used instead of percentage padding, which would resolve against
+  // the host element rather than the handle and mis-centre the content.
+  &:not([checked]) .ch5-toggle--handle::after,
+  &[checked] .ch5-toggle--handle::before {
+    content: '';
+    flex: 0 0 50%;
+  }
+
+  &:not([checked]) .ch5-toggle--handle::after {
+    order: 4;
+  }
+
+  &[checked] .ch5-toggle--handle::before {
+    order: -1;
+  }
+}

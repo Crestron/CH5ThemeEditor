@@ -1,0 +1,87 @@
+///////////////////////////////////////////////////////////////////////////////////////////////////
+/// Copyright (C) 2026 to the present, Crestron Electronics, Inc.
+/// All rights reserved.
+/// No part of this software may be reproduced in any form, machine
+/// or natural, without the express written consent of Crestron Electronics.
+/// Use of this source code is subject to the terms of the Crestron Software License Agreement
+/// under which you licensed this source code.
+///
+/// @author Crestron
+/// @group ch5-toggle-content
+////////////////////////////////////////////////////////////////////////////////////////////////////
+
+/// The on/off icon and label are direct flex children of `.ch5-toggle--handle`
+/// (there is no per-state wrapper element). Visibility is driven by the value state;
+/// see _toggle-value.scss.
+.ch5-toggle--icon-on,
+.ch5-toggle--icon-off,
+.ch5-toggle--label-on,
+.ch5-toggle--label-off {
+  position: relative;
+  z-index: 3;
+  flex: 0 1 auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+/// Each child is created lazily and independently by the component, so the visual
+/// order is fixed here with `order` rather than in JS (same approach as
+/// _button-icon-position.scss). Only one state's pair is ever displayed.
+.ch5-toggle--icon-off {
+  order: 0;
+}
+
+.ch5-toggle--label-off {
+  order: 1;
+}
+
+.ch5-toggle--icon-on {
+  order: 2;
+}
+
+.ch5-toggle--label-on {
+  order: 3;
+}
+
+.ch5-toggle--label-on,
+.ch5-toggle--label-off {
+  min-width: 0;
+  font-style: normal;
+  line-height: inherit;
+  align-self: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  margin: 0 2px 0 2px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.ch5-toggle--label-on {
+  color: var(--ch5-toggle--on-text-font-color);
+  font-style: var(--ch5-toggle--on-text-font-style);
+  font-weight: var(--ch5-toggle--on-text-font-weight);
+}
+
+.ch5-toggle--label-off {
+  color: var(--ch5-toggle--off-text-font-color);
+  font-style: var(--ch5-toggle--off-text-font-style);
+  font-weight: var(--ch5-toggle--off-text-font-weight);
+}
+
+.ch5-toggle--icon-on {
+  margin-top: var(--ch5-toggle--icon-on-margin-top);
+  margin-bottom: var(--ch5-toggle--icon-on-margin-bottom);
+  margin-left: var(--ch5-toggle--icon-on-margin-left);
+  margin-right: var(--ch5-toggle--icon-on-margin-right);
+  font-weight: var(--ch5-toggle--icon-on-font-weight);
+  color: var(--ch5-toggle--icon-on-font-color);
+}
+
+.ch5-toggle--icon-off {
+  margin-top: var(--ch5-toggle--icon-off-margin-top);
+  margin-bottom: var(--ch5-toggle--icon-off-margin-bottom);
+  margin-left: var(--ch5-toggle--icon-off-margin-left);
+  margin-right: var(--ch5-toggle--icon-off-margin-right);
+  font-weight: var(--ch5-toggle--icon-off-font-weight);
+  color: var(--ch5-toggle--icon-off-font-color);
+}

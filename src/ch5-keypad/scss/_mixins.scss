@@ -56,6 +56,10 @@
     .label-major {
       font-size: var(#{$property-container-font-major});
       line-height: var(#{$property-container-font-major});
+      > * {
+        font-size: inherit;
+        line-height: inherit;
+      }
     }
     .label-minor {
       font-size: var(#{$property-container-font-minor});

@@ -1,0 +1,34 @@
+///////////////////////////////////////////////////////////////////////////////////////////////////
+/// Copyright (C) 2026 to the present, Crestron Electronics, Inc.
+/// All rights reserved.
+/// No part of this software may be reproduced in any form, machine
+/// or natural, without the express written consent of Crestron Electronics.
+/// Use of this source code is subject to the terms of the Crestron Software License Agreement
+/// under which you licensed this source code.
+///
+/// @author Crestron
+/// @group ch5-toggle
+////////////////////////////////////////////////////////////////////////////////////////////////////
+
+@mixin ch5-toggle--set-size($size) {
+  .ch5-toggle--handle {
+    width: var(#{'--ch5-toggle--handle-width-' + $size});
+    height: var(#{'--ch5-toggle--handle-height-' + $size});
+  }
+
+  .ch5-toggle--label-on {
+    font-size: var(#{'--ch5-toggle--on-label-' + $size + '-font-size'});
+  }
+
+  .ch5-toggle--label-off {
+    font-size: var(#{'--ch5-toggle--off-label-' + $size + '-font-size'});
+  }
+
+  .ch5-toggle--icon-on {
+    font-size: var(#{'--ch5-toggle--on-' + $size + '-icon-size'});
+  }
+
+  .ch5-toggle--icon-off {
+    font-size: var(#{'--ch5-toggle--off-' + $size + '-icon-size'});
+  }
+}
